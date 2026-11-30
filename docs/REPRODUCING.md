@@ -1,6 +1,35 @@
 # Evidence, replay and reproduction
 
+Jump to: [quick start without hardware](#quick-start-without-hardware) · [hardware requirements](#hardware-requirements) · [downloads](#november-2026-downloads) · [software checks](#software-checks)
+
 The source checkout provides the Explorer and static recorded demos. Evidence bundles are immutable public editions of the preserved numeric captures; scientific bytes retain their hashes. Operator authority/session metadata, draft posts and linked SDK binaries are excluded. Original private review packages remain preserved separately.
+
+## Quick start without hardware
+
+A macOS or Linux host with Python 3.12 or later, NumPy and Pillow. No chip, SDK or account is needed.
+
+```sh
+git clone --filter=blob:none https://github.com/MidasMulli/akd1500-lab.git
+cd akd1500-lab
+python -m pip install -r requirements-replay.txt
+python -m instruments.explorer.server --bind 127.0.0.1 --port 8892
+```
+
+Open **http://127.0.0.1:8892/**. The default is recorded replay with hardware controls disabled. Click a record, step to a connection edit, switch controls, or inspect exact RAM before and after learning. The viewer also supports transparent and nodes-only modes. To open the visual-memory record from the front page, see [its evidence note](VISUAL_MEMORY_EVIDENCE.md).
+
+For the static image and world-model replays:
+
+```sh
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+Open `http://127.0.0.1:8000/demos/world-model-memory/` or `http://127.0.0.1:8000/demos/image-memory/`.
+
+To recount the front-page visual-memory numbers from the recorded profile: `python3 evidence/visual-memory-20261026/counts.py`.
+
+## Hardware requirements
+
+The bounded live worker and compiler/driver source are included for inspection. Running on a device requires BrainChip hardware, its separately supplied SDK and runtime (obtained under their own terms), local transport configuration listed in `requirements-hardware.txt`, and explicit qualification. The public checkout does not ship a machine's hardware-admission receipt or provide a public hardware-control endpoint. The default replay and the software tests need none of this.
 
 ## November 2026 downloads
 

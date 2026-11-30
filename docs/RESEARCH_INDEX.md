@@ -15,4 +15,31 @@ Start with [current findings](STATUS.md), then inspect the study-specific record
 | [20261028-wm-sparse-magnitude](../studies/20261028-wm-sparse-magnitude/REPORT.md) | Closed native study with controls and stated limits |
 | [20261028-wm-stream-overnight](../studies/20261028-wm-stream-overnight/REPORT.md) | Closed native study with controls and stated limits |
 
+## Published since November 16
+
+Each entry states what was measured and what it does not show. The detailed receipts for these runs are held in the lab record and are not yet part of this repository. Counts are as recorded in those receipts.
+
+| Result | Measured | Boundary |
+|---|---|---|
+| [Visual memory, mug film](VISUAL_MEMORY_EVIDENCE.md) | After a wrong prediction and a host-supplied label, 25 stored connections were replaced. A later same-session view was recognized with 0 changes. Same-session recall was 80 of 120 and missed its 70% bar | One seed and cohort. Five selected events from 520. Later-session mug views were 3 of 6 before updates and 1 of 6 after |
+| [Convolution filters: spatial composition](../evidence/spatial-composition-20261129/README.md) | Both part filters learned (9 taps each). A host-installed directional filter scored 7 of 7 positives and 0 of 37 negatives | The relation was not learned in either of two attempts. 43 post-lesson queries were never issued. The directional filter is supplied, not learned |
+| Mario, World 1-1 at 60 Hz | The physical chip's scores selected the actions for one standard-start route to the flag at tick 1,078. All 1,078 frame ticks and 90 commands were on time. The chip returned all 8,640 scores exactly | The host installed 90 labelled examples from a demonstration. Zero learning pulses during play. One start, one course. Altered starts and gameplay learning are open |
+| Two learned patterns present at once (F16 presence) | 88 of 88 returned payloads matched. Two learned patterns activated independent outputs, and both fired on the joint scene | The host selects, masks and restores learner slots. Related runs repeatedly captured only a fragment of the lesson. Synthetic patterns |
+| Temporal memory | A prior input A selected one record and a prior input B selected another with identical current input. A second intact lesson retained A, and both records recalled | One synthetic setting. A lesson with erased history changed a stored record. No claim about arbitrary delays or generalization |
+| Pong, two cores | Two cores supplied 188 on-time paired decisions in a frozen match. One core separately learned and retained two engineered corrections in both orders | The host installed the match checkpoints. Corrections were selected local moves. Accuracy on untaught cases went from 10 of 23 to 5 of 23. Protected recruitment on the CPU failed and that approach closed |
+| Pong, live learning, Stage A | After two labelled lessons the paddle returned 16 of 16 first serves in live 60 Hz rallies (40 returns, every rally reached the 2 s cap). The learning-off sham returned 0 of 16 and swapped labels 2 of 16 | The chip learned two cue-to-action links. The comparison cues are fixed by design. A pass shows the chip reproduced the forecast decisions on time, which is not separable from a replay of those decisions. One paddle against a wall |
+| Pong, live learning, Stage B (rerun) | An untrained paddle returned 0 of 8 first serves. After two of its own misses triggered lessons, it returned 8 of 8 on both later blocks. The sham stayed at 0 of 8 and the swapped-label arm reached 1 of 8 | The teacher label is computed from the miss geometry. Designed comparator cues, one paddle against a wall. The first attempt stopped on a timing slip of 2.28 ms against a 2.0 ms limit. The rerun completed all three arms, with one tick at 1.36 ms, under the limit |
+
+## October baselines
+
+| Study | Result | Boundary |
+|---|---|---|
+| Native image memory | Primary final recall 131/132; held-mask confirmation 131/132; misleading updates leave content RAM unchanged | Four preassigned 12 x 8 silhouettes; same objects and initialization; source-quality and pixel teaching supplied externally |
+| First world-model retention | Eight associations across four situations and two settings; 64/64 repeated return queries correct | Cached selected contexts, exact descriptor recall; native trained-on-both frozen control also passes |
+| Causal Nano GPU stream | Native selected memory 16/16 on the held second encounter versus 2/16 for the world model; 14 errors corrected | Selected recurring simulator contexts; host encoding, clocks and forecast mixing; held controls are software references |
+| New-scene screen | **Failed:** 124 distinct keys, 0 memory hits, no forecast improvement | No held or native expansion after failure |
+| Replacement feasibility | 128 reference replacements protect the other 31 records; independent C++ circuit checks pass | **Software and compiler only:** supplied class labels choose victims; native allocator is unbuilt |
+
+[Detailed status and ancestry](STATUS.md) include all native controls, original-physics checks, class imbalance, capacity limits and preserved failures.
+
 [Earlier complete research record](history/through-20261025.md) · [source-only replacement proposal](../proposals/20261028-blind-replacement-source/README.md) · [versioned evidence bundles](REPRODUCING.md).
