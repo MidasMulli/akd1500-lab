@@ -46,7 +46,7 @@ for i, (nm, col) in enumerate((("A", CA), ("B", CB))):
     for ch in range(4):
         t = [(r, c) for r, c, k in taps if k == ch]
         kernel(ax, 0.0 + ch*1.3, top, t, col, "learned", label=f"channel {ch}")
-ax.text(0.0, 0.0, "Learned weights, read back from the chip.\nStored kernel coordinates.", fontsize=8.5, color="#9fb0c3", va="bottom")
+ax.text(0.0, 0.0, "Learned weights, read back from the chip.\nTaps shown as they sit in the scene.", fontsize=8.5, color="#9fb0c3", va="bottom")
 
 # ---------- panel 2: supplied directional filter
 ax = fig.add_axes(R[1]); setup(ax, (0, 5.6), (0, 7.4))
@@ -89,7 +89,7 @@ T = ((0.04, 0.955), (0.04, 0.63), (0.04, 0.32)) if PORTRAIT else ((0.02, 0.945),
 fig.text(T[0][0], T[0][1], "Learned part filters", fontsize=14, color=FG, fontweight="bold", ha="left")
 fig.text(T[1][0], T[1][1], "Supplied directional filter", fontsize=14, color=FG, fontweight="bold", ha="left")
 fig.text(T[2][0], T[2][1], "Relation teaching attempts", fontsize=14, color=FG, fontweight="bold", ha="left")
-FOOT = "Colours: A = cyan, B = orange in every panel. Tap positions are exact,\nin stored kernel coordinates (flipped relative to the image).\nSynthetic scenes. Counts and hashes: README.md in this folder."
+FOOT = "Colours: A = cyan, B = orange in every panel. Tap positions are exact,\nas seen in the scene (rows from the top, columns from the left).\nSynthetic scenes. Counts and hashes: README.md in this folder."
 if not PORTRAIT: FOOT = FOOT.replace("\n", " ")
 fig.text(0.04 if PORTRAIT else 0.02, 0.012, FOOT, fontsize=8.5, color="#9fb0c3")
 fig.savefig(os.path.join(HERE, OUT), dpi=(150 if PORTRAIT else 110), facecolor=BG)

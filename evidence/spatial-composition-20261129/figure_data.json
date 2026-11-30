@@ -1,25 +1,225 @@
 {
-  "convention": "Taps are (row, column, channel) in the stored kernel coordinates of a 3x3 kernel with 4 input channels. Stored coordinates are flipped left-right and top-bottom relative to image coordinates.",
+  "convention": "Taps are (row, column, channel) of a 3x3 filter with 4 input channels, as seen in the scene. Rows count down from the top, columns from the left.",
   "part_filters_learned": {
-    "A": [[0,0,1],[0,0,3],[0,1,0],[0,2,2],[1,0,0],[2,1,0],[2,1,2],[2,2,0],[2,2,1]],
-    "B": [[0,0,2],[0,0,3],[0,1,2],[0,2,1],[1,0,0],[1,2,1],[2,2,0],[2,2,1],[2,2,2]]
+    "A": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        1,
+        2,
+        0
+      ],
+      [
+        2,
+        0,
+        2
+      ],
+      [
+        2,
+        1,
+        0
+      ],
+      [
+        2,
+        2,
+        1
+      ],
+      [
+        2,
+        2,
+        3
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        2
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        2,
+        0
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        1,
+        2
+      ],
+      [
+        2,
+        2,
+        2
+      ],
+      [
+        2,
+        2,
+        3
+      ]
+    ]
   },
   "relation_filters": {
-    "supplied_directional_filter": {"A": [[1,1]], "B": [[1,0]], "note": "A at kernel centre, B one pixel to its right in the image. Installed by the host, learning off."},
+    "supplied_directional_filter": {
+      "A": [
+        [
+          1,
+          1
+        ]
+      ],
+      "B": [
+        [
+          1,
+          2
+        ]
+      ],
+      "note": "A at the filter centre, B one pixel to its right. Installed by the host, learning off."
+    },
     "attempt_1": {
-      "seed": {"A": [[1,1]], "B": []},
-      "intended_after_lesson": {"A": [[1,1]], "B": [[1,0]]},
-      "observed_after_lesson": {"A": [[1,1]], "B": []}
+      "seed": {
+        "A": [
+          [
+            1,
+            1
+          ]
+        ],
+        "B": []
+      },
+      "intended_after_lesson": {
+        "A": [
+          [
+            1,
+            1
+          ]
+        ],
+        "B": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "observed_after_lesson": {
+        "A": [
+          [
+            1,
+            1
+          ]
+        ],
+        "B": []
+      }
     },
     "attempt_2_mirror": {
-      "seed": {"A": [], "B": [[1,1]]},
-      "intended_after_lesson": {"A": [[1,2]], "B": [[1,1]]},
-      "observed_after_lesson": {"A": [[1,2]], "B": []}
+      "seed": {
+        "A": [],
+        "B": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "intended_after_lesson": {
+        "A": [
+          [
+            1,
+            0
+          ]
+        ],
+        "B": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "observed_after_lesson": {
+        "A": [
+          [
+            1,
+            0
+          ]
+        ],
+        "B": []
+      }
     }
   },
   "scene_grid": 16,
-  "lesson_A_position_row_col": [8,8],
-  "held_out_A_positions_row_col": [[1,1],[1,10],[4,4],[6,10],[10,2],[14,10]],
-  "scene_counts": {"positives": 7, "positives_note": "the unchanged lesson scene plus six held-out translations", "negatives": 37, "negatives_note": "6 reversed, 6 gap-2, 6 gap-3, 6 vertical, 6 A-only, 6 B-only, 1 blank", "returned_witness_queries": 44, "witness_positive_calls": 7, "witness_negative_calls": 0},
+  "lesson_A_position_row_col": [
+    8,
+    8
+  ],
+  "held_out_A_positions_row_col": [
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      10
+    ],
+    [
+      4,
+      4
+    ],
+    [
+      6,
+      10
+    ],
+    [
+      10,
+      2
+    ],
+    [
+      14,
+      10
+    ]
+  ],
+  "scene_counts": {
+    "positives": 7,
+    "positives_note": "the unchanged lesson scene plus six held-out translations",
+    "negatives": 37,
+    "negatives_note": "6 reversed, 6 gap-2, 6 gap-3, 6 vertical, 6 A-only, 6 B-only, 1 blank",
+    "returned_witness_queries": 44,
+    "witness_positive_calls": 7,
+    "witness_negative_calls": 0
+  },
   "sources": "see README.md and MANIFEST.sha256"
 }
