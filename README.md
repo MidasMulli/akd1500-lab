@@ -14,11 +14,9 @@ Frames from [CORe50](https://vlomonaco.github.io/core50/) by Vincenzo Lomonaco a
 
 ## Where to go
 
-| | |
-|---|---|
-| **[Explore the recordings](docs/RECORDINGS.md)** | Films, the interactive Network Explorer, the November atlas release and the recorded replays. No chip needed. |
-| **[Reproduce a result](docs/REPRODUCING.md#quick-start-without-hardware)** | Install, run the replay, run the tests, hardware requirements and evidence downloads with hashes. |
-| **[Browse the research index](docs/RESEARCH_INDEX.md)** | Every study, including negative results and failed gates, and what has been published since November 16. |
+- **[Explore the recordings](docs/RECORDINGS.md)**: films, the interactive Network Explorer, the November atlas release and the recorded replays. No chip needed.
+- **[Reproduce a result](docs/REPRODUCING.md#quick-start-without-hardware)**: install, run the replay, run the tests, hardware requirements and evidence downloads with hashes.
+- **[Browse the research index](docs/RESEARCH_INDEX.md)**: every study, including negative results and failed gates, and what has been published since November 16.
 
 ## A separate result: convolution filters
 
