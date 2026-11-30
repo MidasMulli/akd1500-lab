@@ -1,6 +1,8 @@
 # Spatial composition: the chip learned both parts, the relation was not acquired
 
-![Three panels: the two learned part filters, the supplied directional filter on the six held-out translations, and the connection left after each relation-teaching attempt](spatial-composition.png)
+![Three panels side by side: the two learned part filters, the supplied directional filter on the six held-out translations, and the connection left after each relation-teaching attempt](spatial-composition.png)
+
+Phone-friendly stacked version: [spatial-composition-portrait.png](spatial-composition-portrait.png).
 
 **The chip learned both parts. Teaching their spatial relationship remains open.**
 

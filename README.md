@@ -2,7 +2,7 @@
 
 Independent hardware experiments tracing how examples change stored connections and how those changes affect the chip's next response.
 
-[![One frame from the visual-memory film: a mug is misclassified, then 25 stored connections are replaced](docs/media/visual-memory-mug-still.jpg)](https://x.com/NickLo641579/status/2127086273454125443)
+[![Two moments from the visual-memory film. Top: the mug is shown, the chip predicts plug adapter, 25 stored connections are replaced. Bottom: another view of the mug is recognized with 0 connections changed](docs/media/visual-memory-mug-crop.jpg)](https://x.com/NickLo641579/status/2127086273454125443)
 
 **The experiment.** The AKD1500 first misclassified this mug as a plug adapter. The host supplied the teaching label "mug", and the chip's on-chip learner replaced 25 stored connections. A later view of the same mug, from the same session, was recognized, and that query changed zero connections.
 
@@ -20,7 +20,7 @@ Frames from [CORe50](https://vlomonaco.github.io/core50/) by Vincenzo Lomonaco a
 
 ## A separate result: convolution filters
 
-[![Three panels: the two learned part filters, the supplied directional filter recognizing the six held-out translations, and the connection left after each attempt to teach the relation](evidence/spatial-composition-20261129/spatial-composition.png)](evidence/spatial-composition-20261129/README.md)
+[<img src="evidence/spatial-composition-20261129/spatial-composition-portrait.png" alt="Three stacked panels: the two learned part filters, the supplied directional filter recognizing the six held-out translations, and the connection left after each attempt to teach the relation" width="560">](evidence/spatial-composition-20261129/README.md)
 
 **The chip learned both parts. Teaching their spatial relationship remains open.**
 

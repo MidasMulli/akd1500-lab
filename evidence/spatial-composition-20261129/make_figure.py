@@ -1,5 +1,5 @@
 """Draw spatial-composition.png from figure_data.json. Needs numpy-free matplotlib only."""
-import json, os
+import json, os, sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -11,7 +11,11 @@ BG, FG, GRID = "#0b1320", "#e6edf3", "#2a3a52"
 CA, CB, CPART = "#3dd6e8", "#ff9f43", "#7ee787"   # A cyan, B orange, learned generic green
 plt.rcParams.update({"font.family": "DejaVu Sans", "text.color": FG})
 
-fig = plt.figure(figsize=(16, 7.2), facecolor=BG)
+PORTRAIT = "--portrait" in sys.argv
+fig = plt.figure(figsize=(5.4, 12.9) if PORTRAIT else (16, 7.2), facecolor=BG)
+OUT = "spatial-composition-portrait.png" if PORTRAIT else "spatial-composition.png"
+# axes rectangles for the three panels: landscape side by side, portrait stacked
+R = ([0.04, 0.665, 0.92, 0.27], [0.04, 0.335, 0.92, 0.29], [0.04, 0.045, 0.92, 0.27]) if PORTRAIT else ([0.02, 0.06, 0.30, 0.78], [0.345, 0.06, 0.31, 0.78], [0.68, 0.06, 0.31, 0.78])
 
 def kernel(ax, x0, y0, taps, color, style, size=0.34, label=None):
     """3x3 grid at (x0,y0) top-left; taps are (row,col)."""
@@ -34,7 +38,7 @@ def setup(ax, xl, yl):
     ax.set_xlim(*xl); ax.set_ylim(*yl); ax.axis("off"); ax.set_facecolor(BG)
 
 # ---------- panel 1: two learned part filters
-ax = fig.add_axes([0.02, 0.06, 0.30, 0.78]); setup(ax, (0, 5.2), (0, 7.4))
+ax = fig.add_axes(R[0]); setup(ax, (0, 5.2), (0, 7.4) if not PORTRAIT else (0, 7.4))
 for i, (nm, col) in enumerate((("A", CA), ("B", CB))):
     taps = D["part_filters_learned"][nm]
     top = 6.7 - i*3.55
@@ -45,7 +49,7 @@ for i, (nm, col) in enumerate((("A", CA), ("B", CB))):
 ax.text(0.0, 0.0, "Learned weights, read back from the chip.\nStored kernel coordinates.", fontsize=8.5, color="#9fb0c3", va="bottom")
 
 # ---------- panel 2: supplied directional filter
-ax = fig.add_axes([0.345, 0.06, 0.31, 0.78]); setup(ax, (0, 5.6), (0, 7.4))
+ax = fig.add_axes(R[1]); setup(ax, (0, 5.6), (0, 7.4))
 rf = D["relation_filters"]["supplied_directional_filter"]
 ax.text(0.0, 7.15, "Supplied A-then-B filter, learning off", fontsize=11, color=FG, fontweight="bold")
 kernel(ax, 0.0, 6.55, [tuple(t) for t in rf["A"]], CA, "supplied", label="A plane")
@@ -67,7 +71,7 @@ ax.text(ox + S*cell + 0.15, oy + 2.4, "7 of 7 positives\n(lesson + 6 held out)\n
         fontsize=9.5, color=FG, va="center")
 
 # ---------- panel 3: connection left after each attempt
-ax = fig.add_axes([0.68, 0.06, 0.31, 0.78]); setup(ax, (0, 5.4), (0, 7.4))
+ax = fig.add_axes(R[2]); setup(ax, (0, 5.4), (0, 7.4))
 ax.text(0.0, 7.15, "Teaching the relation: connection left", fontsize=11, color=FG, fontweight="bold")
 rows = [("attempt_1", "Attempt 1 (seed: A)"), ("attempt_2_mirror", "Attempt 2 (seed: B)")]
 for i, (k, title) in enumerate(rows):
@@ -81,10 +85,12 @@ for i, (k, title) in enumerate(rows):
                    label=f"{lab} {nm}" if True else None)
 ax.text(0.0, 0.05, "Dashed = intended A and B taps.\nFilled = taps present after the attempt.\nBoth attempts ended with one tap. B was\nnot captured. Post-lesson queries were not issued.", fontsize=8.5, color="#9fb0c3", va="bottom")
 
-fig.text(0.02, 0.945, "Learned part filters", fontsize=14, color=FG, fontweight="bold", ha="left")
-fig.text(0.345, 0.945, "Supplied directional filter", fontsize=14, color=FG, fontweight="bold", ha="left")
-fig.text(0.68, 0.945, "Relation teaching attempts", fontsize=14, color=FG, fontweight="bold", ha="left")
-fig.text(0.02, 0.015, "Colours: A = cyan, B = orange in every panel. Tap positions are exact, in stored kernel coordinates (flipped relative to the image). Synthetic scenes. Source counts and hashes: README.md in this folder.",
-         fontsize=8.5, color="#9fb0c3")
-fig.savefig(os.path.join(HERE, "spatial-composition.png"), dpi=110, facecolor=BG)
+T = ((0.04, 0.955), (0.04, 0.63), (0.04, 0.32)) if PORTRAIT else ((0.02, 0.945), (0.345, 0.945), (0.68, 0.945))
+fig.text(T[0][0], T[0][1], "Learned part filters", fontsize=14, color=FG, fontweight="bold", ha="left")
+fig.text(T[1][0], T[1][1], "Supplied directional filter", fontsize=14, color=FG, fontweight="bold", ha="left")
+fig.text(T[2][0], T[2][1], "Relation teaching attempts", fontsize=14, color=FG, fontweight="bold", ha="left")
+FOOT = "Colours: A = cyan, B = orange in every panel. Tap positions are exact,\nin stored kernel coordinates (flipped relative to the image).\nSynthetic scenes. Counts and hashes: README.md in this folder."
+if not PORTRAIT: FOOT = FOOT.replace("\n", " ")
+fig.text(0.04 if PORTRAIT else 0.02, 0.012, FOOT, fontsize=8.5, color="#9fb0c3")
+fig.savefig(os.path.join(HERE, OUT), dpi=(150 if PORTRAIT else 110), facecolor=BG)
 print("ok")
