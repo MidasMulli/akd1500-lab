@@ -14,9 +14,23 @@ Frames from [CORe50](https://vlomonaco.github.io/core50/) by Vincenzo Lomonaco a
 
 ## Where to go
 
+- **[Lab notebook](https://midasmulli.github.io/lab-notebook/)**: dated entries with live captures, controls, limits and corrections (also available as an [Atom feed](https://midasmulli.github.io/lab-notebook/feed.xml)).
 - **[Explore the recordings](docs/RECORDINGS.md)**: films, the interactive Network Explorer, the November atlas release and the recorded replays. No chip needed.
 - **[Reproduce a result](docs/REPRODUCING.md#quick-start-without-hardware)**: install, run the replay, run the tests, hardware requirements and evidence downloads with hashes.
 - **[Browse the research index](docs/RESEARCH_INDEX.md)**: every study, including negative results and failed gates, and what has been published since November 16.
+
+## Recent hardware results (December 1-16, 2026)
+
+Every run below was pre-registered, checked against independent software replays from the chip's raw logs, and recounted separately. Detailed receipts for December runs are held in the lab record (see the [research index](docs/RESEARCH_INDEX.md) for full counts and boundaries; public evidence bundles follow).
+
+| Date | Study | Measured result | Stated boundary |
+|---|---|---|---|
+| Dec 16 | [Live laptop camera + 400-photo test (E5p)](https://midasmulli.github.io/lab-notebook/entries/2026-12-16-akd1500-learns-desk-objects-from-a-laptop-camera/) | Encoder + learning memory in one program: 7 of 10 live views right (28/28 chip steps exact; white-mug misses were 50-50 and 49-49 list-order ties); 303 of 360 on 400 held-out CORe50 photos vs 233 for V4 (ahead on 8 of 10 objects, p = 0.014; 2,080/2,080 steps exact) | One person, 10 fixed names, no ground-truth labels on live frames; later-session new lessons did not improve that session's score (46/60 with or without). No power or speed claim. |
+| Dec 14 | [Two PX4 drones each learn hidden drift (FL2E)](https://midasmulli.github.io/lab-notebook/entries/2026-12-14-akd1500-two-drones-each-learn-their-own-drift/) | One AKD1500 ran one pilot and one learning memory per drone over 32 unseen courses: drone A 69/96 passes vs 32/96 off (+0.385, 95% CI +0.271 to +0.510), drone B 65/96 vs 30/96 (+0.365, +0.250 to +0.490); 329,987/329,987 pilot outputs and 14,497/14,497 learning steps exact | Simulation, one drift type (0.6 m/s); host encodes lean frames and routes per drone; compared against learning-off chip, not a tuned software estimator; drones do not coordinate. |
+| Dec 11 | [Single PX4 drone learns hidden drift in flight (FL2D)](https://midasmulli.github.io/lab-notebook/entries/2026-12-11-akd1500-learns-a-hidden-drift-in-flight/) | 49/90 passes finished with on-chip learning vs 25/90 off (+0.267, 95% CI +0.133 to +0.389), present on pass 1 (0.533 vs 0.200); 144,341/144,341 pilot outputs and 6,240/6,240 learning steps exact | Simulation, one drift type; host encodes lean and converts chip counter to trim; compared against learning-off chip. |
+| Dec 11 | [Two PX4 drones, one chip (B1R2)](https://midasmulli.github.io/lab-notebook/entries/2026-12-11-akd1500-flies-two-drones-at-once/) | One AKD1500 served both drones at 15 Hz each: 32,545/32,545 outputs exact, 0 dropped ticks, chip busy about 3.7% of each tick (median 1.67 ms/decision); both finished 6/20 fresh courses | Simulation at 0.75x speed; uncoordinated passing (1 contact, 2 near misses in 10 meetings); completion gap vs software is descriptive. |
+| Dec 5 | [Full-chip 1.5M-neuron EEG check](https://midasmulli.github.io/lab-notebook/entries/2026-12-05-akd1500-full-chip-eeg/) | 31 of 32 processing units, 531/531 outputs exact (89 ms/frame single, 51.5 frames/s queued) | Slower than Jetson CPU and GPU on this network; 63% seizure detection across 19 unseen patients vs 58% for a network 75x smaller. Not a medical device. |
+| Dec 1 | [Jetson GPU + 4B LLM concurrency](https://midasmulli.github.io/lab-notebook/entries/2026-12-01-akd1500-llm-concurrency/) | Vision network at 155 frames/s beside a decoding 4B LLM cost about 0.3% decode speed on the AKD1500 vs 6.7% on the GPU (and 0.0% vs 13.8% beside a synthetic GPU job); later driver update cut host CPU cost to about 0.09 of one core | One Jetson Orin Nano, one 4B model, recorded game frames; no power measured. |
 
 ## A separate result: convolution filters
 
