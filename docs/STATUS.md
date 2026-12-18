@@ -1,8 +1,19 @@
-# Current research status, November 16, 2026
+# Current research status, December 18, 2026
 
-This page separates physical results, numerical references and unbuilt ideas. All listed scientific campaigns are closed. Publishing their evidence does not authorize another hardware run.
+This page separates physical results, numerical references and unbuilt ideas. Closed scientific campaigns remain closed; publishing their evidence does not authorize another hardware run.
 
-## November results on physical AKD1500
+## December 2026 results on physical AKD1500 (through December 18)
+
+- **Self-timed and self-labelled live Pong learning (Dec 3, SELF1 + SELF1_LOAD):** With learning on continuously and a constant class, the AKD1500 edited memory only on the 2 post-miss cue frames (2,338/2,338 + 868/868 payloads exact, 32/32 banks exact, 0 late) and reached 8/8 returns vs 0/8 without the cue, matching host-taught Stage B. Under heavy GPU+CPU load at SCHED_FIFO 50, both the chip (780 us) and a matched CPU twin (9.8 us) held 60 Hz with 0 late ticks (no deadline advantage at this small size).
+- **Closed-loop PX4 flight, GPU-load timing and 9-size sweep (Dec 8 to 9):** Sealed simulated PX4 obstacle-course sessions (physical chip in the loop) produced 216,015/216,015 exact chip outputs with 0 late ticks; under GPU+CPU load the chip moved +0.03 ms at p99 while Jetson CPU cores slowed 1.354x. Across 1.8M to 102M MAC (91 KB to 5.67 MB), single-pass host-RAM staging ran exact up to 5.67 MB at a 3 to 4x per-MAC cost, and one in-process CPU core stayed faster at every tested size (0.27 vs 0.51 ms on the flying pilot). Two drones shared one chip at 15 Hz each with 32,545/32,545 exact outputs and 0 dropped ticks (B1R2).
+- **In-flight on-chip drift and per-room learning (Dec 11, 14, 18):** Putting one or two isolated learning memories beside the flight pilot in a single resident program raised simulated PX4 completion across unseen courses (physical chip in the loop, no real aircraft): single drone +0.267 (49/90 vs 25/90, FL2D), two drones on one chip +0.385 / +0.365 (69/96 vs 32/96 and 65/96 vs 30/96, FL2E), and one house sentry drone with two separate room memories +0.267 (17 of 60 [0.283] vs 1 of 60 [0.017], 11 better / 9 tied / 0 worse, 45,276/45,276 + 1,561/1,561 exact, Dec 18). Host builds lean inputs and selects room/drone memory context; compared against learning-off chip.
+- **Visual encoder + memory in one program (Dec 16, E5p):** 7/10 live MacBook camera views right (28/28 exact) and 303/360 on 400 held-out CORe50 photos vs 233 for the older V4 encoder (p = 0.014, 2,080/2,080 exact). Later-session re-learning gave 46/60 with or without lessons.
+- **House sentry patrol beside Nano GPU VLM to Meta Ray-Ban Display glasses (Dec 17):** 59/60 simulated patrols summed across four sessions (30 + 10 + 9 + 10) (33,616/33,616 exact, chip time moved <= 0.003 ms while Qwen2.5-VL 3B described rooms); living-room person flagged 6/6 with 0/44 false alarms.
+- **Physical drone build ordered (Dec 18):** Holybro X500 V2 + Pixhawk 6C + Jetson Orin Nano Super + M.2 AKD1500 + OAK-D Pro + H-Flow checked on paper before parts arrive; nothing built or flown yet.
+
+See the [two-month synthesis](https://midasmulli.github.io/lab-notebook/entries/2026-12-18-akd1500-what-two-months-on-silicon-showed/) and full [research index](RESEARCH_INDEX.md).
+
+## November 2026 results on physical AKD1500 (archived November 16)
 
 - **Label-free learning from stored inputs:** one native learning layer produced the memories and full-panel scores behind 63.6–69.0% balanced atlas agreement, versus 18.3–23.1% with unchanged memory. The host encoded profiles and classified from chip scores using a fixed 60-label budget. Conventional software controls scored higher. One continuous capture repeats a prior run exactly.
 - **Four-observation prediction:** on six synthetic streams, a fixed on-chip history and error circuit opened teaching only on the first error for each of two changed rules. Always-teach opened 48 gates. Gating and history controls establish which parts of the circuit mattered on those streams.
